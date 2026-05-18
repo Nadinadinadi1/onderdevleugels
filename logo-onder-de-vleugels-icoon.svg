@@ -1,0 +1,49 @@
+<svg width="360" height="320" viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- VLEUGEL LINKS -->
+  <path d="M180 20 Q104 36 46 132 Q22 186 26 260 Q58 226 98 184 Q130 148 158 114 Q172 92 180 76 Z" fill="#f5b8a8" opacity=".78"/>
+
+  <!-- VLEUGEL RECHTS -->
+  <path d="M180 20 Q256 36 314 132 Q338 186 334 260 Q302 226 262 184 Q230 148 202 114 Q188 92 180 76 Z" fill="#9fc4be" opacity=".78"/>
+
+  <!-- MEISJE LINKS -->
+  <rect x="108" y="274" width="18" height="40" rx="9" fill="#ddb890" opacity=".65"/>
+  <circle cx="117" cy="244" r="30" fill="#f2d4b8"/>
+  <path d="M88 229 C88 211 102 198 117 198 C132 198 146 211 146 229" fill="#5a2810" opacity=".92"/>
+  <path d="M89 232 Q84 245 84 262" stroke="#5a2810" stroke-width="8" stroke-linecap="round" fill="none" opacity=".82"/>
+  <path d="M84 262 Q84 272 85 282" stroke="#5a2810" stroke-width="6.5" stroke-linecap="round" fill="none" opacity=".65"/>
+  <circle cx="84" cy="262" r="4.4" fill="#e8937a" opacity=".85"/>
+  <path d="M145 232 Q150 245 150 262" stroke="#5a2810" stroke-width="8" stroke-linecap="round" fill="none" opacity=".82"/>
+  <path d="M150 262 Q150 272 149 282" stroke="#5a2810" stroke-width="6.5" stroke-linecap="round" fill="none" opacity=".65"/>
+  <circle cx="150" cy="262" r="4.4" fill="#e8937a" opacity=".85"/>
+  <circle cx="107" cy="244" r="4" fill="#5a3820"/>
+  <circle cx="128" cy="244" r="4" fill="#5a3820"/>
+  <ellipse cx="97" cy="254" rx="7" ry="4.4" fill="#f0a898" opacity=".42"/>
+  <ellipse cx="138" cy="254" rx="7" ry="4.4" fill="#f0a898" opacity=".42"/>
+  <path d="M107 260 C111 266 124 266 128 260" stroke="#c47a5a" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+  <!-- JONGEN MIDDEN -->
+  <rect x="171" y="272" width="18" height="44" rx="9" fill="#ddb890" opacity=".65"/>
+  <circle cx="180" cy="220" r="40" fill="#f2d4b8"/>
+  <path d="M141 206 C141 184 159 169 180 169 C201 169 219 184 219 206" fill="#7a4530" opacity=".82"/>
+  <circle cx="168" cy="220" r="4.6" fill="#5a3820"/>
+  <circle cx="192" cy="220" r="4.6" fill="#5a3820"/>
+  <ellipse cx="153" cy="232" rx="8" ry="5" fill="#f0a898" opacity=".36"/>
+  <ellipse cx="207" cy="232" rx="8" ry="5" fill="#f0a898" opacity=".36"/>
+  <path d="M168 240 C173 248 187 248 192 240" stroke="#c47a5a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+
+  <!-- JONGSTE RECHTS — blonde krullen iets donkerder -->
+  <rect x="232" y="274" width="18" height="40" rx="9" fill="#ddb890" opacity=".65"/>
+  <circle cx="241" cy="244" r="27" fill="#f5e4cc"/>
+  <circle cx="220" cy="234" r="8.6"  fill="#c8a030" opacity=".92"/>
+  <circle cx="229" cy="223" r="9.8"  fill="#b8901c" opacity=".88"/>
+  <circle cx="241" cy="219" r="11"   fill="#c8a030" opacity=".92"/>
+  <circle cx="253" cy="223" r="9.8"  fill="#b8901c" opacity=".88"/>
+  <circle cx="261" cy="234" r="8.2"  fill="#c8a030" opacity=".9"/>
+  <circle cx="229" cy="245" r="3.6"  fill="#5a3820"/>
+  <circle cx="253" cy="245" r="3.6"  fill="#5a3820"/>
+  <ellipse cx="220" cy="254" rx="6.8" ry="4.2" fill="#f0a898" opacity=".42"/>
+  <ellipse cx="262" cy="254" rx="6.8" ry="4.2" fill="#f0a898" opacity=".42"/>
+  <path d="M230 261 C234 267 248 267 252 261" stroke="#c47a5a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+</svg>

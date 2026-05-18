@@ -158,19 +158,44 @@
     flex-shrink: 0;
   }
   .logo img { height: 62px; width: auto; display: block; flex-shrink: 0; }
-  .logo-name {
-    font-family: var(--font-play);
+  .logo-brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .logo-title {
+    display: block;
+    line-height: 1.05;
+  }
+  .logo-title-top {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    color: #2e3d45;
+    letter-spacing: -0.02em;
+  }
+  .logo-title-main {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--mint);
+    letter-spacing: -0.03em;
+    margin-top: -1px;
+  }
+  .logo-tagline {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 10px;
     font-weight: 600;
-    font-size: 19px;
-    letter-spacing: 0.01em;
-    line-height: 1.1;
+    letter-spacing: 0.06em;
+    color: #6d8f88;
+    line-height: 1.3;
     white-space: nowrap;
   }
-  .logo-name .ch { display: inline-block; }
-  .logo-name .ch--coral { color: var(--play-coral); }
-  .logo-name .ch--gold { color: var(--play-gold); }
-  .logo-name .ch--teal { color: var(--play-teal); }
-  .logo-name .ch--ink { color: var(--play-ink); }
   .logo-fallback {
     font-family: var(--font-display);
     font-weight: 800;
@@ -1408,7 +1433,9 @@
 
   @media (max-width: 640px) {
     .topbar { display: none; }
-    .logo-name { font-size: 16px; }
+    .logo-title-top { font-size: 13px; }
+    .logo-title-main { font-size: 21px; }
+    .logo-tagline { font-size: 8px; letter-spacing: 0.04em; max-width: 140px; white-space: normal; }
     .logo { gap: 10px; }
     .logo img { height: 52px; }
     .nav-toggle { display: flex; }
@@ -1496,8 +1523,14 @@
 <div class="nav-wrap">
   <nav id="top">
     <a href="#top" class="logo">
-      <img src="logo.png" alt="" width="142" height="62">
-      <span class="logo-name" aria-label="Onder de Vleugels"><span class="ch ch--coral">O</span><span class="ch ch--gold">n</span><span class="ch ch--teal">d</span><span class="ch ch--coral">e</span><span class="ch ch--gold">r</span> <span class="ch ch--teal">d</span><span class="ch ch--coral">e</span> <span class="ch ch--ink">V</span><span class="ch ch--teal">l</span><span class="ch ch--gold">e</span><span class="ch ch--coral">u</span><span class="ch ch--teal">g</span><span class="ch ch--gold">e</span><span class="ch ch--coral">l</span><span class="ch ch--ink">s</span></span>
+      <img src="logo-onder-de-vleugels-icoon-v2.svg" alt="" width="86" height="62">
+      <span class="logo-brand" aria-label="Onder de Vleugels — kinderartsenpraktijk">
+        <span class="logo-title">
+          <span class="logo-title-top">Onder de</span>
+          <span class="logo-title-main">Vleugels</span>
+        </span>
+        <span class="logo-tagline">kinderartsenpraktijk</span>
+      </span>
     </a>
     <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -1981,7 +2014,7 @@
   <div class="footer-grid">
     <div class="fc">
       <div class="footer-logo">
-        <img src="logo.png" alt="Onder de Vleugels" width="156" height="68">
+        <img src="logo-onder-de-vleugels-icoon-v2.svg" alt="Onder de Vleugels" width="94" height="68">
       </div>
       <p>Tweedelijns kinderzorg buiten het ziekenhuis. Warm, persoonlijk en dichtbij in Amsterdam West.</p>
       <p class="footer-contact">
