@@ -1,0 +1,2097 @@
+﻿<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onder de Vleugels – Kinderzorg met aandacht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #e07a5f;
+    --coral-soft: #fce8e2;
+    --mint: #3d9b8a;
+    --mint-soft: #e3f4f0;
+    --sun: #f2b84b;
+    --sun-soft: #fef4e0;
+    --sky: #4a7c9b;
+    --ink: #152420;
+    --ink-muted: #4a5c58;
+    --sub: #7a908c;
+    --white: #ffffff;
+    --cream: #faf8f4;
+    --cream-2: #f3efe8;
+    --line: rgba(21, 36, 32, 0.08);
+    --shadow-sm: 0 2px 8px rgba(21, 36, 32, 0.04);
+    --shadow-md: 0 12px 40px rgba(21, 36, 32, 0.08);
+    --shadow-lg: 0 24px 64px rgba(21, 36, 32, 0.12);
+    --radius: 20px;
+    --radius-lg: 28px;
+    --radius-pill: 999px;
+    --ease: cubic-bezier(0.34, 1.2, 0.64, 1);
+    --font-display: 'Outfit', sans-serif;
+    --font-play: 'Fredoka', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --play-coral: #c97a68;
+    --play-gold: #c4a24a;
+    --play-teal: #5d9690;
+    --play-ink: #4f5d6b;
+    --max: 1120px;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink-muted);
+    background: var(--white);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding-inline: clamp(20px, 4vw, 48px);
+  }
+
+  /* ── Icons (simple shapes) ── */
+  .icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--mint);
+  }
+  .icon svg { width: 22px; height: 22px; display: block; }
+  .icon--sm { width: 40px; height: 40px; border-radius: 12px; }
+  .icon--sm svg { width: 20px; height: 20px; }
+  .icon--coral { background: var(--coral-soft); color: var(--coral); }
+  .icon--mint { background: var(--mint-soft); color: var(--mint); }
+  .icon--sun { background: var(--sun-soft); color: #c9922a; }
+  .icon--sky { background: #e8f0f5; color: var(--sky); }
+  .icon--card-title {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+  .icon--card-title svg { width: 18px; height: 18px; }
+
+  /* ── Topbar ── */
+  .topbar {
+    background: var(--cream-2);
+    border-bottom: 1px solid var(--line);
+    padding: 10px clamp(20px, 4vw, 48px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .topbar span { color: var(--sub); letter-spacing: 0.02em; }
+  .topbar-links { display: flex; gap: 20px; }
+  .topbar a {
+    color: var(--mint);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .topbar a:hover { color: var(--ink); }
+
+  /* ── Nav ── */
+  .nav-spacer { height: 86px; }
+  .nav-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    padding: 12px clamp(16px, 3vw, 40px) 0;
+    pointer-events: none;
+    transition: transform 0.4s var(--ease), opacity 0.35s ease;
+  }
+  .nav-wrap.is-hidden {
+    transform: translateY(calc(-100% - 16px));
+    opacity: 0;
+  }
+  nav {
+    pointer-events: auto;
+    max-width: calc(var(--max) + 80px);
+    margin: 0 auto;
+    background: rgba(250, 248, 244, 0.55);
+    backdrop-filter: blur(20px) saturate(1.1);
+    -webkit-backdrop-filter: blur(20px) saturate(1.1);
+    border: 1px solid rgba(21, 36, 32, 0.06);
+    border-radius: var(--radius-pill);
+    padding: 10px 12px 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 2px 12px rgba(21, 36, 32, 0.04);
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .nav-wrap.is-scrolling nav {
+    background: rgba(250, 248, 244, 0.28);
+    border-color: rgba(21, 36, 32, 0.04);
+    box-shadow: none;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo img { height: 62px; width: auto; display: block; flex-shrink: 0; }
+  .logo-name {
+    font-family: var(--font-play);
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .logo-name .ch { display: inline-block; }
+  .logo-name .ch--coral { color: var(--play-coral); }
+  .logo-name .ch--gold { color: var(--play-gold); }
+  .logo-name .ch--teal { color: var(--play-teal); }
+  .logo-name .ch--ink { color: var(--play-ink); }
+  .logo-fallback {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .logo-fallback span { color: var(--coral); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-links a:hover {
+    color: var(--ink);
+    background: var(--cream);
+  }
+  .nav-links .cta {
+    background: var(--coral);
+    color: #fff !important;
+    font-weight: 600;
+    margin-left: 4px;
+    box-shadow: 0 4px 16px rgba(224, 122, 95, 0.35);
+  }
+  .nav-links .cta:hover {
+    background: #d06a50;
+    transform: translateY(-1px);
+  }
+
+  .nav-dropdown { position: relative; }
+  .nav-dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    background: none;
+    border: none;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-dropdown-toggle:hover,
+  .nav-dropdown.open .nav-dropdown-toggle {
+    color: var(--ink);
+    background: var(--cream);
+  }
+  .nav-dropdown-chevron {
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.2s var(--ease);
+    flex-shrink: 0;
+  }
+  .nav-dropdown.open .nav-dropdown-chevron {
+    transform: rotate(-135deg) translateY(1px);
+  }
+  .nav-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    min-width: 220px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 8px;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s, transform 0.2s var(--ease), visibility 0.2s;
+    z-index: 300;
+    pointer-events: none;
+  }
+  .nav-dropdown.open .nav-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .nav-dropdown-menu a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-dropdown-menu a:hover {
+    color: var(--ink);
+    background: var(--cream);
+  }
+
+  .nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: var(--cream);
+    border-radius: 50%;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.25s;
+  }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 26px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.25s var(--ease), box-shadow 0.25s, background 0.2s, color 0.2s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--coral);
+    color: #fff;
+    box-shadow: 0 6px 24px rgba(224, 122, 95, 0.4);
+  }
+  .btn-primary:hover {
+    background: #d06a50;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(224, 122, 95, 0.45);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--mint);
+    border: 2px solid var(--mint);
+  }
+  .btn-ghost:hover {
+    background: var(--mint);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+  .btn-white {
+    background: #fff;
+    color: var(--mint);
+    box-shadow: var(--shadow-md);
+  }
+  .btn-white:hover { transform: translateY(-2px); }
+  .btn-outline-white {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.5);
+  }
+  .btn-outline-white:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: #fff;
+  }
+
+  /* ── Hero ── */
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+    padding: clamp(48px, 8vw, 88px) 0 clamp(64px, 10vw, 100px);
+  }
+
+  .hero-blobs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+    animation: float 12s ease-in-out infinite;
+  }
+  .blob-1 {
+    width: 420px; height: 420px;
+    background: var(--coral-soft);
+    top: -120px; right: -80px;
+    animation-delay: 0s;
+  }
+  .blob-2 {
+    width: 320px; height: 320px;
+    background: var(--mint-soft);
+    bottom: -80px; left: -60px;
+    animation-delay: -4s;
+  }
+  .blob-3 {
+    width: 180px; height: 180px;
+    background: var(--sun-soft);
+    top: 40%; left: 45%;
+    animation-delay: -8s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(12px, -16px) scale(1.05); }
+  }
+
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(32px, 5vw, 56px);
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 20px;
+    animation: fadeUp 0.7s var(--ease) 0.08s both;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--coral);
+    position: relative;
+    display: inline-block;
+  }
+  .hero h1 em::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 4px;
+    height: 10px;
+    background: var(--coral-soft);
+    border-radius: 4px;
+    z-index: -1;
+    transform: skewX(-4deg);
+  }
+
+  .hero-lead {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--sub);
+    max-width: 460px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.7s var(--ease) 0.16s both;
+  }
+
+  .hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    animation: fadeUp 0.7s var(--ease) 0.24s both;
+  }
+
+  .hero-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 28px 26px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-md);
+    animation: fadeUp 0.8s var(--ease) 0.2s both;
+    position: relative;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 24px; right: 24px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--coral), var(--mint), var(--sun));
+    border-radius: 0 0 4px 4px;
+  }
+
+  .hero-card-title {
+    font-family: var(--font-display);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--sub);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .feat {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    transition: transform 0.25s var(--ease);
+  }
+  .feat:last-child { border-bottom: none; padding-bottom: 0; }
+  .feat:first-of-type { padding-top: 0; }
+  .feat:hover { transform: translateX(4px); }
+
+  .feat strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .feat span { font-size: 13px; color: var(--sub); line-height: 1.5; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Sections ── */
+  .section { padding: clamp(56px, 8vw, 88px) 0; }
+  .section-alt { background: var(--cream); }
+  .section-soft { background: var(--mint-soft); }
+
+  .label {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--mint);
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 4vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .intro {
+    font-size: 16px;
+    color: var(--sub);
+    line-height: 1.75;
+    max-width: 560px;
+    margin-bottom: 40px;
+  }
+  /* reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Doctor card ── */
+  .doctor-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(24px, 4vw, 36px);
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 4vw, 36px);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    align-items: start;
+  }
+
+  .doctor-photo {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 3px solid var(--white);
+    box-shadow: 0 8px 28px rgba(21, 36, 32, 0.1);
+    background: var(--cream);
+  }
+  .doctor-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 12%;
+  }
+
+  .doctor-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .doctor-role {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mint);
+    margin-bottom: 16px;
+  }
+  .doctor-text {
+    font-size: 15px;
+    color: var(--sub);
+    line-height: 1.75;
+    margin-bottom: 18px;
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tag {
+    background: var(--mint-soft);
+    color: #2a6b5f;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+  }
+
+  .schedule-box {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    background: var(--cream);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+  }
+  .schedule-box strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .schedule-box span { font-size: 13px; color: var(--sub); line-height: 1.55; }
+
+  /* ── Care grid ── */
+  .care-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .care-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .care-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 16px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--sub);
+  }
+  .care-disclaimer-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--mint-soft);
+    color: var(--mint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .care-disclaimer-icon svg { width: 16px; height: 16px; display: block; }
+  .care-disclaimer-text p { margin: 0; }
+  .care-disclaimer-text p + p {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+    color: #8fa39f;
+  }
+  .care-disclaimer a {
+    color: var(--mint);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .care-disclaimer a:hover { text-decoration: underline; }
+
+  .care-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+  .care-card:hover {
+    box-shadow: var(--shadow-sm);
+    border-color: rgba(61, 155, 138, 0.2);
+  }
+
+  .care-card .icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .care-card h4 {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+    letter-spacing: -0.01em;
+  }
+  .care-card p { font-size: 12px; color: var(--sub); line-height: 1.4; }
+
+  /* ── Journey ── */
+  .journey {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+    position: relative;
+  }
+  .journey::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(61, 155, 138, 0.25), transparent);
+    z-index: 0;
+  }
+
+  .j-step {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .j-num {
+    width: 56px; height: 56px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid rgba(61, 155, 138, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--mint);
+    transition: transform 0.3s var(--ease), background 0.3s, border-color 0.3s, color 0.3s;
+    box-shadow: var(--shadow-sm);
+  }
+  .j-step:hover .j-num {
+    transform: scale(1.08);
+    background: var(--mint);
+    border-color: var(--mint);
+    color: #fff;
+  }
+  .j-label {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+    font-weight: 500;
+  }
+
+  /* ── Info + form ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .info-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 26px;
+    border: 1px solid var(--line);
+    transition: box-shadow 0.3s;
+  }
+  .info-card:hover { box-shadow: var(--shadow-sm); }
+  .info-card h4 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--sub);
+    line-height: 1.5;
+  }
+  .info-row:last-child { margin-bottom: 0; }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--coral);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  .info-card.accent {
+    background: var(--coral-soft);
+    border-color: rgba(224, 122, 95, 0.2);
+  }
+  .info-card.accent h4 { color: var(--ink); }
+  .info-card.accent .dot { background: var(--coral); }
+  .info-card.accent .info-row { color: var(--ink-muted); }
+
+  .form-box {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 4vw, 36px);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+  }
+  .form-box h3 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sub);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    background: var(--cream);
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    background: var(--white);
+    border-color: var(--mint);
+    box-shadow: 0 0 0 4px rgba(61, 155, 138, 0.12);
+  }
+  .field textarea { min-height: 100px; resize: vertical; }
+  .form-note {
+    font-size: 12px;
+    color: var(--sub);
+    margin-top: 14px;
+    line-height: 1.55;
+  }
+  .form-intro {
+    font-size: 14px;
+    color: var(--sub);
+    line-height: 1.65;
+    margin: -12px 0 20px;
+  }
+
+  .notice-box {
+    background: var(--coral-soft);
+    border: 1px solid rgba(224, 122, 95, 0.35);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 28px;
+  }
+  .notice-box p {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+  .notice-box p:last-child { margin-bottom: 0; }
+  .notice-box strong { color: var(--coral); font-weight: 700; }
+  .notice-box a {
+    color: var(--mint);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .notice-box a:hover { text-decoration: underline; }
+
+  .referral-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .referral-step {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+  }
+  .referral-step-nr {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mint);
+    margin-bottom: 8px;
+  }
+  .referral-step h4 {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .referral-step p {
+    font-size: 13px;
+    color: var(--sub);
+    line-height: 1.55;
+  }
+  @media (max-width: 768px) {
+    .referral-steps { grid-template-columns: 1fr; }
+  }
+
+  /* ── Referrers ── */
+  .steps { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+  .step-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s, transform 0.25s var(--ease);
+  }
+  .step-item:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateX(4px);
+  }
+  .step-nr {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--mint);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-item h4 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .step-item p { font-size: 14px; color: var(--sub); line-height: 1.55; }
+
+  .ref-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .ref-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .ref-card h4 {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .ref-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .ref-item:last-child { margin-bottom: 0; }
+  .check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--mint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .check svg { width: 10px; height: 10px; }
+  .ref-item span { font-size: 13px; color: var(--sub); line-height: 1.45; }
+
+  /* ── FAQ ── */
+  .faq-intro {
+    margin-bottom: 32px;
+  }
+  .faq-intro a {
+    color: var(--mint);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .faq-intro a:hover { text-decoration: underline; }
+  .faq-list {
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .faq-item {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .faq-item[open] {
+    border-color: rgba(61, 155, 138, 0.25);
+    box-shadow: var(--shadow-md);
+  }
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::marker { content: ''; }
+  .faq-chevron {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--mint-soft);
+    flex-shrink: 0;
+    position: relative;
+    transition: background 0.2s, transform 0.25s var(--ease);
+  }
+  .faq-chevron::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--mint);
+    border-bottom: 2px solid var(--mint);
+    transform: translate(-50%, -50%) rotate(45deg);
+    transition: transform 0.25s var(--ease);
+  }
+  .faq-item[open] .faq-chevron {
+    background: var(--mint);
+    transform: rotate(180deg);
+  }
+  .faq-item[open] .faq-chevron::before {
+    border-color: #fff;
+    transform: translate(-50%, -35%) rotate(-135deg);
+  }
+  .faq-answer {
+    padding: 0 22px 20px;
+    font-size: 15px;
+    color: var(--sub);
+    line-height: 1.75;
+    border-top: 1px solid var(--line);
+    margin: 0 22px;
+    padding-top: 16px;
+    padding-bottom: 20px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .faq-answer a {
+    color: var(--mint);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .faq-answer a:hover { text-decoration: underline; }
+
+  /* ── Complimenten & klachten ── */
+  .feedback-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .feedback-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow-sm);
+  }
+  .feedback-card h3 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .feedback-card p {
+    font-size: 14px;
+    color: var(--sub);
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+  .feedback-card p a {
+    color: var(--mint);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .feedback-card p a:hover { text-decoration: underline; }
+  .feedback-card--warm {
+    border-color: rgba(224, 122, 95, 0.2);
+    background: linear-gradient(180deg, #fff 0%, var(--coral-soft) 100%);
+  }
+  .feedback-card--mint {
+    border-color: rgba(61, 155, 138, 0.2);
+    background: linear-gradient(180deg, #fff 0%, var(--mint-soft) 100%);
+  }
+  .complaint-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .complaint-step {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .complaint-step h4 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .complaint-step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--mint-soft);
+    color: var(--mint);
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .complaint-step p,
+  .complaint-step li {
+    font-size: 14px;
+    color: var(--sub);
+    line-height: 1.65;
+  }
+  .complaint-step ul {
+    margin: 10px 0 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .complaint-step a {
+    color: var(--mint);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .complaint-step a:hover { text-decoration: underline; }
+  .feedback-note {
+    margin-top: 24px;
+    padding: 18px 20px;
+    background: var(--cream);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--sub);
+    line-height: 1.65;
+  }
+  .feedback-note a {
+    color: var(--mint);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .feedback-note a:hover { text-decoration: underline; }
+  .complaint-heading {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .complaint-lead {
+    font-size: 15px;
+    color: var(--sub);
+    line-height: 1.65;
+    margin-bottom: 20px;
+    max-width: 640px;
+  }
+  .complaint-step-extra { margin-top: 10px; }
+
+  /* ── Patiëntenervaring ── */
+  .experience-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(24px, 4vw, 40px);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(28px, 4vw, 36px);
+    box-shadow: var(--shadow-sm);
+    max-width: 820px;
+  }
+  .experience-score {
+    text-align: center;
+    flex-shrink: 0;
+    min-width: 120px;
+  }
+  .experience-score-value {
+    font-family: var(--font-display);
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: var(--mint);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .experience-score-label {
+    font-size: 12px;
+    color: var(--sub);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+  .experience-stars {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    margin-top: 10px;
+    color: var(--sun);
+  }
+  .experience-stars svg { width: 16px; height: 16px; }
+  .experience-body { flex: 1; min-width: 220px; }
+  .experience-body h3 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .experience-body p {
+    font-size: 14px;
+    color: var(--sub);
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+  .experience-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mint);
+    margin-bottom: 12px;
+  }
+  .experience-brand svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  /* ── CTA ── */
+  .cta-block {
+    background: var(--cream);
+    border-top: 1px solid var(--line);
+    padding: clamp(56px, 8vw, 80px) clamp(20px, 4vw, 48px);
+    text-align: center;
+  }
+  .cta-inner { max-width: 560px; margin: 0 auto; }
+  .cta-block h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: 14px;
+  }
+  .cta-block p {
+    font-size: 16px;
+    color: var(--sub);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .cta-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    padding: 56px clamp(20px, 4vw, 48px) 28px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 32px;
+    max-width: var(--max);
+    margin: 0 auto 40px;
+  }
+  .footer-logo img { height: 68px; width: auto; margin-bottom: 16px; display: block; }
+  .footer-logo-text {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .footer-logo-text span { color: var(--coral); }
+  .fc p {
+    font-size: 14px;
+    color: var(--sub);
+    line-height: 1.7;
+  }
+  .fc h5 {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--mint);
+    margin-bottom: 14px;
+  }
+  .fc a {
+    display: block;
+    font-size: 14px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    margin-bottom: 8px;
+    transition: color 0.2s;
+  }
+  .fc a:hover { color: var(--coral); }
+  .footer-contact {
+    margin-top: 16px;
+    font-size: 13px !important;
+    color: var(--sub) !important;
+  }
+  .footer-bottom {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  .footer-bottom span { font-size: 12px; color: var(--sub); }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .care-grid { grid-template-columns: repeat(2, 1fr); }
+    .journey { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .journey::before { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .topbar { display: none; }
+    .logo-name { font-size: 16px; }
+    .logo { gap: 10px; }
+    .logo img { height: 52px; }
+    .nav-toggle { display: flex; }
+    .nav-links {
+      position: fixed;
+      top: 80px;
+      left: 16px;
+      right: 16px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 16px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--line);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+    }
+    .nav-links.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav-links a { padding: 12px 16px; }
+    .nav-dropdown { width: 100%; }
+    .nav-dropdown-toggle {
+      width: 100%;
+      justify-content: space-between;
+      padding: 12px 16px;
+    }
+    .nav-dropdown-menu {
+      position: static;
+      min-width: 0;
+      width: 100%;
+      box-shadow: none;
+      border: none;
+      background: transparent;
+      padding: 0 0 4px 8px;
+      transform: none;
+      display: none;
+    }
+    .nav-dropdown.open .nav-dropdown-menu {
+      display: block;
+    }
+    .nav-dropdown-menu a { padding: 10px 16px 10px 20px; }
+    .nav-links .cta { margin-left: 0; text-align: center; margin-top: 8px; }
+    .doctor-card { grid-template-columns: 1fr; text-align: center; }
+    .doctor-photo { margin: 0 auto; }
+    .tags { justify-content: center; }
+    .schedule-box { text-align: left; }
+    .care-grid { grid-template-columns: 1fr; }
+    .feedback-grid { grid-template-columns: 1fr; }
+    .experience-card { flex-direction: column; text-align: center; }
+    .info-grid, .ref-grid, .form-row { grid-template-columns: 1fr; }
+    .journey { grid-template-columns: 1fr; }
+    .j-step { display: flex; gap: 16px; text-align: left; align-items: center; }
+    .j-num { margin: 0; flex-shrink: 0; width: 48px; height: 48px; font-size: 16px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>Onder de Vleugels · Amsterdam West · Tweedelijns kindergeneeskunde</span>
+  <div class="topbar-links">
+    <a href="#contact">Patiëntenportaal</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <nav id="top">
+    <a href="#top" class="logo">
+      <img src="logo.png" alt="" width="142" height="62">
+      <span class="logo-name" aria-label="Onder de Vleugels"><span class="ch ch--coral">O</span><span class="ch ch--gold">n</span><span class="ch ch--teal">d</span><span class="ch ch--coral">e</span><span class="ch ch--gold">r</span> <span class="ch ch--teal">d</span><span class="ch ch--coral">e</span> <span class="ch ch--ink">V</span><span class="ch ch--teal">l</span><span class="ch ch--gold">e</span><span class="ch ch--coral">u</span><span class="ch ch--teal">g</span><span class="ch ch--gold">e</span><span class="ch ch--coral">l</span><span class="ch ch--ink">s</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links">
+      <a href="#over">Over ons</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+          Voor patiënten
+          <span class="nav-dropdown-chevron" aria-hidden="true"></span>
+        </button>
+        <div class="nav-dropdown-menu" role="menu">
+          <a href="#zorg" role="menuitem">Zorgaanbod</a>
+          <a href="#hoe" role="menuitem">Via verwijzing</a>
+          <a href="#praktisch" role="menuitem">Praktische info</a>
+          <a href="#faq" role="menuitem">Veelgestelde vragen</a>
+          <a href="#klachten" role="menuitem">Complimenten & klachten</a>
+          <a href="#ervaring" role="menuitem">Patiëntenervaring</a>
+        </div>
+      </div>
+      <a href="#verwijzers">Voor verwijzers</a>
+      <a href="#contact" class="cta">Contact</a>
+    </div>
+  </nav>
+</div>
+<div class="nav-spacer" aria-hidden="true"></div>
+
+<section class="hero-section">
+  <div class="hero-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Uw kinderarts <em>dichtbij</em>,<br>in Amsterdam West</h1>
+      <p class="hero-lead">Voor kinderen van 0–18 jaar die specialistische zorg nodig hebben, maar geen ziekenhuis. Persoonlijk, warm en snel bereikbaar na verwijzing door de huisarts.</p>
+      <div class="hero-btns">
+        <a href="#hoe" class="btn btn-primary">Via verwijzing</a>
+        <a href="#verwijzers" class="btn btn-ghost">Voor huisartsen →</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">Waarom Onder de Vleugels?</div>
+      <div class="feat">
+        <span class="icon icon--coral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg></span>
+        <div>
+          <strong>Geen ziekenhuisgevoel</strong>
+          <span>Rustige, kindvriendelijke omgeving voor kind en ouder</span>
+        </div>
+      </div>
+      <div class="feat">
+        <span class="icon icon--mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+        <div>
+          <strong>Korte wachttijd</strong>
+          <span>Meestal binnen 1 week na verwijzing</span>
+        </div>
+      </div>
+      <div class="feat">
+        <span class="icon icon--sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span>
+        <div>
+          <strong>Vaste kinderarts</strong>
+          <span>Meer tijd en persoonlijke aandacht per consult</span>
+        </div>
+      </div>
+      <div class="feat">
+        <span class="icon icon--sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 19h8"/></svg></span>
+        <div>
+          <strong>Patiëntenportaal</strong>
+          <span>Verslagen en recepten online bereikbaar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="over" class="section">
+  <div class="wrap reveal">
+    <span class="label">Over de praktijk</span>
+    <h2>Kinderzorg met aandacht</h2>
+    <p class="intro">Onder de Vleugels is een zelfstandige tweedelijns kinderpraktijk in Amsterdam West, opgericht door een ervaren kinderarts. Dezelfde specialistische kennis als in het ziekenhuis — in een warme, toegankelijke omgeving dichtbij huis.</p>
+    <div class="doctor-card">
+      <div class="doctor-photo">
+        <img src="samira-akhnikh.png" alt="Dr. Samira Akhnikh, kinderarts" width="132" height="132">
+      </div>
+      <div>
+        <div class="doctor-name">Dr. Samira Akhnikh</div>
+        <div class="doctor-role">Kinderarts · Oprichter Onder de Vleugels</div>
+        <p class="doctor-text">Als kinderarts heb ik jarenlang gewerkt in meerdere ziekenhuizen, waar ik brede ervaring opdeed met uiteenlopende aandoeningen en gezinnen in allerlei situaties. Wat mij het meest bijblijft: kinderen gedijen het best wanneer er rust, tijd en een echt gesprek is — ook voor ouders. Met die overtuiging richtte ik Onder de Vleugels op in Amsterdam West: specialistische kindergeneeskunde in een warme, toegankelijke praktijk, dichtbij huis. Ik begeleid elk kind persoonlijk en werk nauw samen met huisarts en ouder, zodat zorg helder en vertrouwd voelt.</p>
+        <div class="tags">
+          <span class="tag">BIG-geregistreerd</span>
+          <span class="tag">AGB-code</span>
+          <span class="tag">WTZA-gecertificeerd</span>
+          <span class="tag">AVG-conform</span>
+        </div>
+        <div class="schedule-box">
+          <span class="icon icon--mint icon--sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>
+          <div>
+            <strong>Alleen op afspraak na verwijzing</strong>
+            <span>Na ontvangst van de verwijzing door uw huisarts of jeugdarts neemt de praktijk contact met u op.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="zorg" class="section section-alt">
+  <div class="wrap reveal">
+    <span class="label">Zorgaanbod</span>
+    <h2>Waarvoor kunt u terecht?</h2>
+    <p class="intro">Heeft uw kind al langer klachten of twijfels waar de huisarts verder onderzoek bij wil? Na verwijzing kunt u bij ons terecht voor specialistische kindergeneeskunde — persoonlijk, in een rustige omgeving dichtbij huis, voor kinderen van 0 tot 18 jaar.</p>
+    <div class="care-block">
+    <div class="care-grid">
+      <article class="care-card">
+        <span class="icon icon--mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M8 14c0-2 2-4 4-4s4 2 4 4"/><path d="M6 10c2-3 10-3 12 0"/></svg></span>
+        <div>
+          <h4>Luchtwegen, allergie & infecties</h4>
+          <p>Astma, piepen, hoesten en kinderen die vaak ziek zijn</p>
+        </div>
+      </article>
+      <article class="care-card">
+        <span class="icon icon--sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18V8M10 18V5M14 18v-7M18 18V10"/></svg></span>
+        <div>
+          <h4>Groei, voeding & ontwikkeling</h4>
+          <p>Zorgen over groei, eten, mijlpalen of gedrag</p>
+        </div>
+      </article>
+      <article class="care-card">
+        <span class="icon icon--sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg></span>
+        <div>
+          <h4>Buik, huid & andere klachten</h4>
+          <p>Bijv. buikpijn, eczeem of klachten die uw huisarts wil uitzoeken</p>
+        </div>
+      </article>
+      <article class="care-card">
+        <span class="icon icon--coral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>
+        <div>
+          <h4>Controle & vervolgzorg</h4>
+          <p>Follow-up bij een bekende aandoening, medicatie en nazorg</p>
+        </div>
+      </article>
+    </div>
+    <aside class="care-disclaimer">
+      <span class="care-disclaimer-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+      </span>
+      <div class="care-disclaimer-text">
+        <p>Deze opsomming is ter indicatie — niet elke klacht hoeft hierbij te passen. Of verwijzing naar Onder de Vleugels zinvol is, bepaalt uw huisarts samen met de kinderarts, altijd na <a href="#hoe">doorverwijzing</a>.</p>
+        <p>Wij behandelen geen spoed. Bij acute klachten: eerst uw huisarts of bel 112.</p>
+      </div>
+    </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft" id="hoe">
+  <div class="wrap reveal">
+    <span class="label">Hoe werkt het?</span>
+    <h2>Van verwijzing tot nazorg</h2>
+    <p class="intro">Eenvoudig en transparant — voor ouders én huisartsen.</p>
+    <div class="journey">
+      <div class="j-step"><div class="j-num">1</div><div class="j-label">Verwijzing<br>huisarts</div></div>
+      <div class="j-step"><div class="j-num">2</div><div class="j-label">Praktijk plant<br>afspraak</div></div>
+      <div class="j-step"><div class="j-num">3</div><div class="j-label">Consult<br>kinderarts</div></div>
+      <div class="j-step"><div class="j-num">4</div><div class="j-label">Behandel-<br>plan</div></div>
+      <div class="j-step"><div class="j-num">5</div><div class="j-label">Terugkoppeling<br>& nazorg</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="praktisch" class="section">
+  <div class="wrap reveal">
+    <span class="label">Praktische informatie</span>
+    <h2>Alles wat u moet weten</h2>
+    <p class="intro">Wij behandelen kinderen van 0 tot 18 jaar op doorverwijzing van de huisarts of jeugdarts. Hier vindt u informatie over vergoeding, locatie en hoe u terecht kunt.</p>
+    <div class="info-grid">
+      <div class="info-card">
+        <h4>Locatie & bereikbaarheid</h4>
+        <div class="info-row"><span class="dot"></span><span>Amsterdam West — binnen gezondheidscentrum</span></div>
+        <div class="info-row"><span class="dot"></span><span>Goed bereikbaar met OV en auto</span></div>
+        <div class="info-row"><span class="dot"></span><span>Kindvriendelijke wachtruimte met speelhoek</span></div>
+        <div class="info-row"><span class="dot"></span><span>Digitale check-in bij binnenkomst</span></div>
+      </div>
+      <div class="info-card accent">
+        <h4>Vergoeding & verzekering</h4>
+        <div class="info-row"><span class="dot"></span><span>Vergoed via basisverzekering (tweedelijns zorg)</span></div>
+        <div class="info-row"><span class="dot"></span><span>Verwijzing van de huisarts is vereist</span></div>
+        <div class="info-row"><span class="dot"></span><span>Eigen risico is van toepassing</span></div>
+        <div class="info-row"><span class="dot"></span><span>Geen extra bijbetaling voor ouders</span></div>
+        <div class="info-row"><span class="dot"></span><span>Declaratie loopt via de zorgverzekeraar</span></div>
+      </div>
+    </div>
+    <div id="contact" class="form-box">
+      <div class="notice-box">
+        <p>Via deze website kunt u <strong>geen</strong> afspraak maken. Al onze afspraken verlopen via doorverwijzing door uw huisarts of jeugdarts. Bespreek dit met uw behandelaar.</p>
+        <p><a href="#hoe">Meer informatie over het traject →</a></p>
+      </div>
+      <div class="referral-steps">
+        <div class="referral-step">
+          <div class="referral-step-nr">Stap 1</div>
+          <h4>Bespreek met huisarts</h4>
+          <p>Uw huisarts of jeugdarts beoordeelt of specialistische kinderzorg nodig is.</p>
+        </div>
+        <div class="referral-step">
+          <div class="referral-step-nr">Stap 2</div>
+          <h4>Verwijzing ontvangen</h4>
+          <p>De verwijzer stuurt de verwijsbrief digitaal of per beveiligde e-mail naar onze praktijk.</p>
+        </div>
+        <div class="referral-step">
+          <div class="referral-step-nr">Stap 3</div>
+          <h4>Wij nemen contact op</h4>
+          <p>Na ontvangst van de verwijzing plant de praktijk de afspraak met u in.</p>
+        </div>
+      </div>
+      <h3>Neem contact op</h3>
+      <p class="form-intro">Heeft u een algemene vraag? Gebruik onderstaand formulier. Voor een afspraak is altijd een verwijzing nodig.</p>
+      <div class="form-row">
+        <div class="field">
+          <label>Volledige naam</label>
+          <input type="text" placeholder="Uw naam">
+        </div>
+        <div class="field">
+          <label>E-mailadres</label>
+          <input type="email" placeholder="uw@emailadres.nl">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Telefoonnummer</label>
+          <input type="tel" placeholder="06 – XX XX XX XX">
+        </div>
+        <div class="field">
+          <label>Onderwerp</label>
+          <input type="text" placeholder="Bijv. vraag over verwijzing">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom: 16px;">
+        <label>Uw bericht</label>
+        <textarea placeholder="Stel hier uw vraag…"></textarea>
+      </div>
+      <button type="button" class="btn btn-primary">Bericht versturen</button>
+      <p class="form-note">Wij reageren op werkdagen binnen 1–2 dagen. Voor een afspraak is een verwijzing vereist. Uw gegevens worden vertrouwelijk behandeld conform de AVG.</p>
+    </div>
+  </div>
+</section>
+
+<section id="verwijzers" class="section section-soft">
+  <div class="wrap reveal">
+    <span class="label">Voor huisartsen & verwijzers</span>
+    <h2>Eenvoudig doorverwijzen</h2>
+    <p class="intro">Snel, digitaal en met terugkoppeling binnen 48 uur. Wij zijn er voor niet-acute pediatrische zorg die niet per se in een ziekenhuis hoeft.</p>
+    <div class="steps">
+      <div class="step-item">
+        <span class="step-nr">1</span>
+        <div>
+          <h4>Verwijsbrief opstellen</h4>
+          <p>Via ZorgDomein, uw HIS of per beveiligde e-mail. Voeg het BSN en een korte klachtomschrijving toe.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-nr">2</span>
+        <div>
+          <h4>Wij plannen de afspraak</h4>
+          <p>Binnen 1 werkdag neemt de praktijk contact op met de ouders. Afspraak op een vaste spreekuurdag.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-nr">3</span>
+        <div>
+          <h4>Terugkoppeling na consult</h4>
+          <p>U ontvangt binnen 48 uur een gestructureerd verslag en behandelplan, compatibel met uw HIS-systeem.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ref-grid">
+      <div class="ref-card">
+        <h4>Praktische informatie</h4>
+        <div class="ref-item">
+          <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7 8,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span>Wachttijd gemiddeld minder dan 1 week</span>
+        </div>
+        <div class="ref-item">
+          <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7 8,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span>Compatibel met Medicom, HiX en ChipSoft</span>
+        </div>
+        <div class="ref-item">
+          <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7 8,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span>Vergoed via alle zorgverzekeraars</span>
+        </div>
+        <div class="ref-item">
+          <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7 8,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span>AGB-code en WTZA-registratie aanwezig</span>
+        </div>
+      </div>
+      <div class="ref-card">
+        <h4>Direct contact</h4>
+        <div class="ref-item">
+          <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7 8,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span>verwijzing@kinderkliniekwest.nl</span>
+        </div>
+        <div class="ref-item">
+          <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7 8,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span>020 – XXX XX XX (spreekuurdagen)</span>
+        </div>
+        <div class="ref-item">
+          <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7 8,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span>ZorgDomein: zoek "Onder de Vleugels"</span>
+        </div>
+        <div class="ref-item">
+          <span class="check"><svg viewBox="0 0 10 10" fill="none"><polyline points="2,5 4,7 8,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span>Directe lijn voor urgente triage</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="section section-alt">
+  <div class="wrap reveal">
+    <span class="label">Veelgestelde vragen</span>
+    <h2>FAQ</h2>
+    <p class="intro faq-intro">Antwoorden op de meest gestelde vragen over verwijzing, afspraken en vergoeding. Staat uw vraag er niet bij? <a href="#contact">Neem contact op</a>.</p>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Hoe maak ik een afspraak bij Onder de Vleugels?<span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer">
+          <p>Uw huisarts of jeugdarts verwijst digitaal door — u hoeft verder niets te doen. Na ontvangst van de verwijzing neemt de praktijk binnen enkele werkdagen telefonisch contact met u op om de afspraak in te plannen. Heeft u een papieren verwijsbrief? Laat het ons weten via het <a href="#contact">contactformulier</a>, dan sturen wij u een beveiligd e-mailadres om de brief naar toe te sturen.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Kan ik zonder verwijsbrief een afspraak maken?<span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer">
+          <p>Nee. Wij verlenen verzekerde tweedelijns zorg; daarvoor is altijd een verwijzing van uw huisarts of jeugdarts nodig. Bespreek met uw huisarts of een verwijzing passend is.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Kan ik mijn kind inschrijven voor algemene vragen en controles?<span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer">
+          <p>Onder de Vleugels biedt specialistische kindergeneeskunde — vergelijkbaar met een kinderpoli in het ziekenhuis — en alleen op verwijzing. Algemene klachten behandelt uw huisarts; groei en ontwikkeling volgt de jeugdarts van de GGD. Wij werken nauw samen met huisarts en jeugdarts, zodat we snel kunnen overleggen wanneer dat nodig is.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Kan ik mijn kind laten vaccineren bij Onder de Vleugels?<span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer">
+          <p>Nee. Vaccinaties vallen onder het Rijksvaccinatieprogramma via de GGD van uw gemeente. Meer informatie vindt u op <a href="https://rijksvaccinatieprogramma.nl/" target="_blank" rel="noopener noreferrer">rijksvaccinatieprogramma.nl</a>.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Wat moet ik meenemen naar een afspraak?<span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer">
+          <p>Voor oudere kinderen: paspoort of identiteitskaart. Voor jonge kinderen zonder ID: de geboorte-aangifte of de zorgpas. Neem ook relevante onderzoeksuitslagen of brieven van eerdere behandelaars mee als u die heeft.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Moet ik eigen risico betalen?<span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer">
+          <p>Met een geldige verwijzing valt de zorg voor kinderen in het basispakket. Voor kinderen tot 18 jaar geldt geen eigen risico; de zorg wordt volledig vergoed via uw zorgverzekering.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Moet ik betalen voor afspraken bij Onder de Vleugels?<span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer">
+          <p>Met een verwijzing van huisarts of jeugdarts valt de zorg van de kinderarts in het basispakket. U betaalt geen eigen bijdrage voor kinderen. Komt u niet opdagen zonder tijdig af te zeggen? Dan kunnen de kosten voor uw rekening komen.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Waarom ontvang ik een rekening van de praktijk?<span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer">
+          <p>De zorg wordt vergoed via uw zorgverzekering. Soms ontvangt u eerst een rekening (declaratie) die u bij uw verzekeraar kunt indienen — net als bij een ziekenhuisbezoek. Voor kinderen geldt geen eigen risico. Heeft u vragen over een specifieke nota? Neem dan <a href="#contact">contact</a> met ons op.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Hoe vraag ik een herhaalrecept aan?<span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer">
+          <p>Stuur een bericht via het <a href="#contact">contactformulier</a> of spreek de voicemail in. Vermeld de naam van uw kind en het medicijn. Op werkdagen kunt u het recept doorgaans binnen 48 uur bij uw apotheek ophalen.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Kan ik online een afspraak maken via deze website?<span class="faq-chevron" aria-hidden="true"></span></summary>
+        <div class="faq-answer">
+          <p>Nee. Afspraken verlopen uitsluitend na doorverwijzing. Via deze website kunt u geen afspraak inplannen; wel kunt u contact opnemen voor vragen over een verwijzing of lopende zorg.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="ervaring" class="section section-soft">
+  <div class="wrap reveal">
+    <span class="label">Patiëntenervaring</span>
+    <h2>Wat zeggen ouders?</h2>
+    <p class="intro">Uw ervaring helpt andere gezinnen en ons team. Waarderingen en ervaringen deelt u via Zorgkaart Nederland — een onafhankelijk platform waar patiënten zorg beoordelen.</p>
+
+    <div class="experience-card">
+      <div class="experience-score" aria-hidden="true">
+        <div class="experience-score-value">—</div>
+        <p class="experience-score-label">Waardering op<br>Zorgkaart Nederland</p>
+        <div class="experience-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+      </div>
+      <div class="experience-body">
+        <p class="experience-brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Zorgkaart Nederland
+        </p>
+        <h3>Bekijk waarderingen of deel uw ervaring</h3>
+        <p>Bent u bij ons geweest? Op Zorgkaart Nederland kunt u anoniem een waardering achterlaten en ervaringen delen. Zo helpen we samen transparantie en kwaliteit in de zorg te bevorderen.</p>
+        <a href="https://www.zorgkaartnederland.nl/zorginstelling/overige-kliniek-kinderplein-medisch-centrum-voor-kwaliteit-van-leven-locatie-rotterdam-rotterdam-3002004/specialisten" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Naar Zorgkaart Nederland →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="klachten" class="section">
+  <div class="wrap reveal">
+    <span class="label">Complimenten & klachten</span>
+    <h2>Uw ervaring telt</h2>
+    <p class="intro">Wij doen ons best om u en uw kind een fijne, veilige en persoonlijke zorgervaring te bieden. Bent u tevreden, heeft u een tip of loopt er iets anders dan u had verwacht? Laat het ons weten — dat helpt ons om de zorg te blijven verbeteren.</p>
+
+    <div class="feedback-grid">
+      <div class="feedback-card feedback-card--warm">
+        <h3>Een compliment of tip</h3>
+        <p>Bent u tevreden over de zorg of de begeleiding van uw kind? Deel uw ervaring op <a href="#ervaring">Zorgkaart Nederland</a> of stuur ons een bericht.</p>
+        <a href="#ervaring" class="btn btn-ghost">Naar patiëntenervaring</a>
+      </div>
+      <div class="feedback-card feedback-card--mint">
+        <h3>Niet tevreden?</h3>
+        <p>Heeft u ergens vragen of twijfels over? Bespreek dit bij voorkeur eerst met uw kinderarts. Vaak is er sprake van een misverstand dat we snel kunnen wegnemen. Wacht niet te lang — uw signaal is waardevol voor ons.</p>
+        <a href="#contact" class="btn btn-ghost">Klacht melden</a>
+      </div>
+    </div>
+
+    <h3 class="complaint-heading">Hoe verloopt een klacht?</h3>
+    <p class="complaint-lead">Wij onderscheiden klachtopvang (eerste gesprek in de praktijk) en klachtbemiddeling (onafhankelijke bemiddeling). In de meeste gevallen lossen we zaken in onderling overleg op.</p>
+
+    <div class="complaint-steps">
+      <div class="complaint-step">
+        <h4><span class="complaint-step-num">1</span> Klachtopvang — eerst met ons in gesprek</h4>
+        <p>Bespreek uw klacht met de betrokken kinderarts of neem contact op met de praktijk. Tips voor een goed gesprek:</p>
+        <ul>
+          <li>Reageer zo snel mogelijk; bij complexere zaken plannen we een apart gesprek in.</li>
+          <li>Zet uw punt kort op papier en stuur dit eventueel vooraf via het <a href="#contact">contactformulier</a>.</li>
+          <li>Bedenk wat u met het gesprek wilt bereiken.</li>
+          <li>U mag iemand meenemen ter ondersteuning.</li>
+        </ul>
+      </div>
+      <div class="complaint-step">
+        <h4><span class="complaint-step-num">2</span> Klachtbemiddeling — onafhankelijke hulp</h4>
+        <p>Is de klachtopvang niet naar wens verlopen, of wilt u uw klacht rechtstreeks formeel melden? Dan kunt u terecht bij een onafhankelijke klachtenfunctionaris. Deze bemiddelt laagdrempelig en informeel en legt uit welke vervolgstappen mogelijk zijn.</p>
+        <p class="complaint-step-extra">Neem voor de actuele contactgegevens van de klachtenfunctionaris van Onder de Vleugels contact op via het <a href="#contact">contactformulier</a> of mail naar <a href="mailto:info@kinderkliniekwest.nl">info@kinderkliniekwest.nl</a>.</p>
+      </div>
+      <div class="complaint-step">
+        <h4><span class="complaint-step-num">3</span> Geschillencommissie</h4>
+        <p>Bent u het niet eens met de afhandeling van uw klacht? Dan kunt u een geschil voorleggen aan een onafhankelijke geschillencommissie in de zorg. Meer informatie vindt u op <a href="https://www.geschillenindezorg.nl/" target="_blank" rel="noopener noreferrer">geschillenindezorg.nl</a>.</p>
+      </div>
+    </div>
+
+    <p class="feedback-note">Wilt u het volledige klachtenreglement ontvangen? Vraag dit kosteloos aan via het <a href="#contact">contactformulier</a>. Uw gegevens worden vertrouwelijk behandeld conform onze privacyverklaring.</p>
+  </div>
+</section>
+
+<section class="cta-block">
+  <div class="cta-inner reveal">
+    <h2>Heeft u een verwijzing?</h2>
+    <p>Na doorverwijzing door uw huisarts of jeugdarts neemt de praktijk contact met u op om de afspraak in te plannen. Voor vragen kunt u contact opnemen.</p>
+    <div class="cta-btns">
+      <a href="#hoe" class="btn btn-primary">Hoe werkt het?</a>
+      <a href="#contact" class="btn btn-ghost">Contact opnemen</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="fc">
+      <div class="footer-logo">
+        <img src="logo.png" alt="Onder de Vleugels" width="156" height="68">
+      </div>
+      <p>Tweedelijns kinderzorg buiten het ziekenhuis. Warm, persoonlijk en dichtbij in Amsterdam West.</p>
+      <p class="footer-contact">
+        Amsterdam West<br>
+        info@kinderkliniekwest.nl<br>
+        020 – XXX XX XX
+      </p>
+    </div>
+    <div class="fc">
+      <h5>Voor patiënten</h5>
+      <a href="#hoe">Via verwijzing</a>
+      <a href="#over">Over de praktijk</a>
+      <a href="#praktisch">Verwijzing & vergoeding</a>
+      <a href="#faq">Veelgestelde vragen</a>
+      <a href="#ervaring">Patiëntenervaring</a>
+      <a href="#klachten">Complimenten & klachten</a>
+      <a href="#zorg">Zorgaanbod</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="fc">
+      <h5>Voor verwijzers</h5>
+      <a href="#verwijzers">Verwijzing sturen</a>
+      <a href="#verwijzers">ZorgDomein</a>
+      <a href="#verwijzers">Terugkoppeling</a>
+      <a href="#contact">Contact opnemen</a>
+    </div>
+    <div class="fc">
+      <h5>Praktijkinfo</h5>
+      <a href="#">AGB-code</a>
+      <a href="#">WTZA-register</a>
+      <a href="#">Privacyverklaring</a>
+      <a href="#klachten">Complimenten & klachten</a>
+      <a href="#">BIG-register</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Onder de Vleugels · Amsterdam · KVK: XXXXXXXX</span>
+    <span>BIG-register · WTZA · AVG-conform</span>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  toggle?.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  const navDropdown = document.querySelector('.nav-dropdown');
+  const navDropdownToggle = document.querySelector('.nav-dropdown-toggle');
+
+  navDropdownToggle?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = navDropdown.classList.toggle('open');
+    navDropdownToggle.setAttribute('aria-expanded', open);
+  });
+
+  document.addEventListener('click', () => {
+    navDropdown?.classList.remove('open');
+    navDropdownToggle?.setAttribute('aria-expanded', 'false');
+  });
+
+  navDropdown?.addEventListener('click', (e) => e.stopPropagation());
+
+  navLinks?.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navDropdown?.classList.remove('open');
+      navDropdownToggle?.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  const navWrap = document.querySelector('.nav-wrap');
+  let scrollStopTimer = null;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('toggle', () => {
+      if (!item.open) return;
+      document.querySelectorAll('.faq-item').forEach(other => {
+        if (other !== item) other.open = false;
+      });
+    });
+  });
+
+  if (navWrap && !reduceMotion) {
+    window.addEventListener('scroll', () => {
+      if (navLinks?.classList.contains('open')) return;
+      navWrap.classList.add('is-scrolling');
+      navWrap.classList.add('is-hidden');
+
+      clearTimeout(scrollStopTimer);
+      scrollStopTimer = setTimeout(() => {
+        navWrap.classList.remove('is-scrolling');
+        navWrap.classList.remove('is-hidden');
+      }, 200);
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>
